@@ -1,0 +1,35 @@
+﻿@model List<TaskLec24.Models.Doctor>
+
+<h2 class="text-center mb-4">Doctors</h2>
+
+<form method="get" class="mb-4 text-center">
+    <input type="text" name="name" placeholder="Search by Name" class="form-control mb-2" />
+    <input type="text" name="specialization" placeholder="Search by Specialization" class="form-control mb-2" />
+    <button class="btn btn-primary">Filter</button>
+</form>
+
+<div class="row">
+    @foreach (var d in Model)
+    {
+        <div class="col-md-3">
+            <div class="card shadow mb-4">
+                <img src="@d.Image" class="card-img-top" style="height:200px; object-fit:cover;" />
+
+                <div class="card-body text-center">
+                    <h5>@d.Name</h5>
+                    <p>@d.Specialization</p>
+
+                    <a asp-action="CompleteAppointment"
+                       asp-route-doctorName="@d.Name"
+                       class="btn btn-success">
+                        Book Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<a asp-action="ReservationsManagement" class="btn btn-dark mt-3">
+    View Reservations
+</a>

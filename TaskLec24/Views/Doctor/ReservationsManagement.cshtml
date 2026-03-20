@@ -1,0 +1,27 @@
+﻿@model List<TaskLec24.Models.Reservation>
+
+<h2 class="mb-4">All Reservations</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+    </tr>
+
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.PatientName</td>
+            <td>@r.DoctorName</td>
+            <td>@r.DateTime.ToString("dddd, dd MMM yyyy - hh:mm tt")</td>
+        </tr>
+    }
+</table>
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-success mt-3">
+        @ViewBag.Message
+    </div>
+}

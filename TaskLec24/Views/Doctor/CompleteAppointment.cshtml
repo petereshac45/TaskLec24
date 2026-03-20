@@ -1,0 +1,25 @@
+﻿@model List<DateTime>
+
+<h2>Book with @ViewBag.DoctorName</h2>
+
+<form method="post">
+
+    <input type="hidden" name="doctorName" value="@ViewBag.DoctorName" />
+
+    <div class="mb-3">
+        <label>Patient Name</label>
+        <input type="text" name="patientName" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Select Time</label>
+        <select name="selectedDateTime" class="form-control">
+            @foreach (var slot in Model)
+            {
+                <option value="@slot">@slot.ToString("dddd, dd MMM yyyy - hh:mm tt")</option>
+            }
+        </select>
+    </div>
+
+    <button class="btn btn-primary">Confirm</button>
+</form>
